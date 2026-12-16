@@ -1,0 +1,5 @@
+# Vos règles personnelles : copiez ce fichier dans data/regles_perso.txt
+# Elles sont prioritaires sur regles.txt.
+courses: EPICERIE DU COIN
+logement: AGENCE IMMOBILIERE EXEMPLE
+interne: VOTRE NOM

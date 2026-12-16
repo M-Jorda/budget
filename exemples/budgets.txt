@@ -1,0 +1,8 @@
+# Plafonds mensuels en euros : copiez ce fichier dans data/budgets.txt
+revenu = 1500
+logement = 560
+courses = 250
+restaurants et livraisons = 60
+loisirs et shopping = 80
+abonnements = 40
+autres = 100
