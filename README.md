@@ -1,17 +1,19 @@
 # budget
 
-Suivi de budget personnel auto-hébergé : il lit des relevés bancaires, classe les opérations,
-compare chaque mois à des plafonds et montre où économiser.
+**English** · [Français](README.fr.md) · [Español](README.es.md)
 
-- Serveur Python (FastAPI, SQLite), à installer chez soi.
-- Application Android (Kotlin, Jetpack Compose) : empreinte, lecture hors ligne chiffrée, envoi de relevés.
+A self-hosted personal budget tracker: it reads bank statements, classifies transactions, compares each month with
+spending limits and shows where to save. The interface and messages are in French.
 
-**Limite actuelle :** seuls les relevés **PDF de la Société Générale** (particuliers) sont lus.
-Ce projet n'est affilié à aucune banque.
+- Python server (FastAPI, SQLite), installed at home.
+- Android app (Kotlin, Jetpack Compose): fingerprint lock, encrypted offline reading, statement upload.
 
-## Essayer avec des données inventées
+**Current limitation:** only **Société Générale** (France, personal accounts) **PDF** statements are read.
+This project is not affiliated with any bank.
 
-Il faut Python 3.12 et la commande `pdftotext` (paquet `poppler-utils`).
+## Try it with made-up data
+
+Requires Python 3.12 and the `pdftotext` command (`poppler-utils` package).
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -19,7 +21,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 BUDGET_DONNEES=data-demo .venv/bin/python serveur.py
 ```
 
-## Utiliser avec ses relevés
+## Use your own statements
 
 ```bash
 mkdir -p data && cp exemples/budgets.txt data/
@@ -28,11 +30,11 @@ python3 importer_sg.py releve.pdf   # vérifie les soldes avant d'importer
 python3 bilan.py
 ```
 
-Installation sur un serveur avec Tailscale : voir [deploy/README.md](deploy/README.md).
+To install it on a server with Tailscale, see [deploy/README.md](deploy/README.md) (in French).
 
-## Application Android
+## Android app
 
-Avec le SDK Android (API 36) et Java 17 :
+With the Android SDK (API 36) and Java 17:
 
 ```bash
 cd android
@@ -40,14 +42,14 @@ echo "sdk.dir=/chemin/vers/Android/Sdk" > local.properties
 ./gradlew assembleDebug
 ```
 
-Au premier lancement, saisir l'adresse `https://` du serveur et le jeton (`data/jeton`).
+On first launch, enter the server's `https://` address and the token (`data/jeton`).
 
-## Confidentialité et sécurité
+## Privacy and security
 
-- Les données restent sur votre serveur, dans `data/`, exclu de git. La base n'est pas chiffrée.
-- L'API exige un jeton et n'écoute qu'en local ; l'accès distant passe par un réseau privé (Tailscale).
-- L'application ne communique qu'en HTTPS, se verrouille et chiffre sa copie hors ligne.
-- Ne publiez jamais vos relevés ni votre dossier `data/`.
+- Data stays on your server, in `data/`, which git ignores. The database is not encrypted.
+- The API requires a token and listens locally only; remote access goes through a private network (Tailscale).
+- The app talks over HTTPS only, locks itself and encrypts its offline copy.
+- Never publish your statements or your `data/` folder.
 
 ## Tests
 
@@ -55,6 +57,6 @@ Au premier lancement, saisir l'adresse `https://` du serveur et le jeton (`data/
 .venv/bin/python -m unittest
 ```
 
-## Licence
+## License
 
-MIT, voir [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
